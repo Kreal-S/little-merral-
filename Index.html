@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To My Little Merral 🎀</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #fffafd;
+  color: #805768;
+  font-family: Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  padding: 65px 18px 45px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.bow {
+  color: #d995b2;
+  font-size: 35px;
+  margin: 15px;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: normal;
+  color: #b76f91;
+  margin-bottom: 14px;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: #a98291;
+  line-height: 1.8;
+}
+
+.envelope {
+  width: 270px;
+  height: 175px;
+  margin: 100px auto 65px;
+  background: #f4cbdc;
+  position: relative;
+  cursor: pointer;
+  border-radius: 4px;
+  box-shadow: 0 12px 30px #dba5bd40;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #f0bed2;
+  border-radius: 4px;
+}
+
+.flap {
+  position: absolute;
+  inset: 0;
+  background: #e9afc8;
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
+  transform-origin: top;
+  transition: transform .8s;
+  z-index: 4;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: #f6d6e3;
+  clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+  z-index: 3;
+}
+
+.seal {
+  position: absolute;
+  top: 65px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+  z-index: 5;
+}
+
+.envelope.open .seal {
+  display: none;
+}
+
+.envelope-label {
+  position: absolute;
+  top: 190px;
+  width: 100%;
+  font-size: 14px;
+  color: #a98291;
+}
+
+.letter {
+  display: none;
+  background: #ffffff;
+  border: 1px solid #f2dce5;
+  border-radius: 8px;
+  padding: 38px 25px;
+  text-align: left;
+  line-height: 1.95;
+  box-shadow: 0 10px 40px #dba5bd20;
+  margin: 25px auto;
+}
+
+.letter.show {
+  display: block;
+  animation: reveal 1.2s ease forwards;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(70px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.letter h2 {
+  text-align: center;
+  color: #bc7896;
+  font-weight: normal;
+  font-size: 25px;
+  margin-bottom: 25px;
+}
+
+.letter p {
+  margin-bottom: 17px;
+  font-size: 15px;
+}
+
+.signature {
+  text-align: right;
+  font-style: italic;
+  margin-top: 30px;
+}
+
+button {
+  background: #e9b6ca;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 27px;
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  margin-top: 25px;
+  cursor: pointer;
+}
+
+.surprise {
+  display: none;
+  text-align: center;
+  margin-top: 30px;
+  padding: 25px;
+  background: #fff5f8;
+  border-radius: 8px;
+}
+
+.surprise h3 {
+  color: #bc7896;
+  font-weight: normal;
+  margin-bottom: 12px;
+}
+
+footer {
+  margin-top: 55px;
+  color: #c49aaa;
+  font-size: 12px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 5s linear forwards;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width: 400px) {
+  h1 { font-size: 28px; }
+  .letter { padding: 30px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="bow">୨୧</div>
+
+  <h1>Happy Birthday, Merral ♡</h1>
+
+  <p class="subtitle">
+    A little something made with love, just for you.
+    <br>Someone has a letter waiting for you...
+  </p>
+
+  <div class="envelope" id="envelope" onclick="openLetter()">
+    <div class="envelope-back"></div>
+    <div class="flap"></div>
+    <div class="envelope-front"></div>
+    <div class="seal">♡</div>
+    <div class="envelope-label">Tap to open your letter 🎀</div>
+  </div>
+
+  <div class="letter" id="letter">
+
+    <div class="bow" style="text-align:center">୨୧</div>
+
+    <h2>To my little Merral ♡</h2>
+
+    <p>My dearest Merral,</p>
+
+    <p>Happy Birthday, my girl! 🎀</p>
+
+    <p>
+    I hope you know just how grateful I am to have you
+    in my life. Through all the ups and downs, the laughter,
+    the little moments and everything in between, I'm so
+    glad that life brought you into mine.
+    </p>
+
+    <p>
+    You have the most beautiful smile, and I hope you
+    never lose the reason behind it. I hope life gives you
+    a million reasons to smile, because someone with a
+    smile as lovely as yours deserves all the happiness
+    in the world.
+    </p>
+
+    <p>
+    I cannot wait to watch you prosper, chase your dreams
+    and become the woman you've always dreamt of
+    becoming. I hope you never stop believing in yourself,
+    because I know there are so many beautiful things
+    waiting for you.
+    </p>
+
+    <p>
+    May your life always have a little Zara Larsson sparkle,
+    a soundtrack full of beautiful memories and all the
+    main-character moments you deserve.
+    </p>
+
+    <p>
+    Thank you for being a part of my life. Thank you for
+    your friendship, your laughter and for being the person
+    you are. I hope this new chapter brings you endless
+    opportunities, genuine happiness, unforgettable
+    memories and all the love your heart can hold.
+    </p>
+
+    <p>
+    No matter where life takes us, I'll always be rooting
+    for you, celebrating your wins and reminding you
+    just how wonderful you are.
+    </p>
+
+    <p>
+    Keep smiling, keep dreaming and never dim your light
+    for anyone.
+    </p>
+
+    <p>
+    I love you, my little Merral. More than words can
+    properly express.
+    </p>
+
+    <p>
+    Here's to you, your dreams and all the beautiful
+    things still waiting for you.
+    </p>
+
+    <p><strong>Happy Birthday, sweetheart. ♡</strong></p>
+
+    <p class="signature">
+      With all my love,<br>
+      Always and forever. 🎀
+    </p>
+
+    <div style="text-align:center">
+      <button onclick="showSurprise()">
+        One last little surprise ♡
+      </button>
+    </div>
+
+    <div class="surprise" id="surprise">
+      <h3>Just a reminder, Merral ♡</h3>
+      <p>
+        You are loved, you are appreciated,
+        and you deserve every beautiful thing
+        this life has to offer.
+      </p>
+      <div class="bow">୨୧</div>
+    </div>
+
+  </div>
+
+  <footer>
+    Made with love, just for you ♡
+    <br>୨୧
+  </footer>
+
+</div>
+
+<script>
+function openLetter() {
+  const envelope = document.getElementById("envelope");
+  const letter = document.getElementById("letter");
+
+  if (letter.classList.contains("show")) return;
+
+  envelope.classList.add("open");
+
+  setTimeout(() => {
+    letter.classList.add("show");
+
+    setTimeout(() => {
+      letter.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }, 200);
+
+    createHearts();
+  }, 800);
+}
+
+function showSurprise() {
+  const surprise = document.getElementById("surprise");
+  surprise.style.display = "block";
+  createHearts();
+
+  surprise.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+function createHearts() {
+  for (let i = 0; i < 20; i++) {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.textContent = ["♡", "♥", "୨୧"][Math.floor(Math.random()*3)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random()*18) + "px";
+    heart.style.color = "#d995b2";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5500);
+  }
+}
+</script>
+
+</body>
+</html>
