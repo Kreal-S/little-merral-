@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fffafd">
 <title>To My Little Merral 🎀</title>
 
 <style>
@@ -23,14 +24,14 @@ body {
 }
 
 .container {
-  padding: 65px 18px 45px;
+  padding: 55px 18px 50px;
   max-width: 650px;
   margin: auto;
 }
 
 .bow {
   color: #d995b2;
-  font-size: 35px;
+  font-size: 34px;
   margin: 15px;
 }
 
@@ -44,8 +45,31 @@ h1 {
 .subtitle {
   font-size: 15px;
   color: #a98291;
-  line-height: 1.8;
+  line-height: 1.9;
 }
+
+/* SPARKLES */
+
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 20;
+  color: #e5a9c2;
+  animation: twinkle 2.5s infinite alternate;
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: .15;
+    transform: scale(.6) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.3) rotate(35deg);
+  }
+}
+
+/* ENVELOPE */
 
 .envelope {
   width: 270px;
@@ -55,21 +79,21 @@ h1 {
   position: relative;
   cursor: pointer;
   border-radius: 4px;
-  box-shadow: 0 12px 30px #dba5bd40;
+  box-shadow: 0 12px 35px #dba5bd45;
+  perspective: 700px;
 }
 
 .envelope-back {
   position: absolute;
   inset: 0;
   background: #f0bed2;
-  border-radius: 4px;
 }
 
 .flap {
   position: absolute;
   inset: 0;
   background: #e9afc8;
-  clip-path: polygon(0 0, 100% 0, 50% 65%);
+  clip-path: polygon(0 0,100% 0,50% 65%);
   transform-origin: top;
   transition: transform .8s;
   z-index: 4;
@@ -83,7 +107,7 @@ h1 {
   position: absolute;
   inset: 0;
   background: #f6d6e3;
-  clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(0 0,50% 65%,100% 0,100% 100%,0 100%);
   z-index: 3;
 }
 
@@ -104,20 +128,23 @@ h1 {
   position: absolute;
   top: 190px;
   width: 100%;
-  font-size: 14px;
   color: #a98291;
+  font-size: 14px;
 }
+
+/* LETTER */
 
 .letter {
   display: none;
-  background: #ffffff;
+  background: #fff;
   border: 1px solid #f2dce5;
   border-radius: 8px;
   padding: 38px 25px;
   text-align: left;
   line-height: 1.95;
-  box-shadow: 0 10px 40px #dba5bd20;
+  box-shadow: 0 10px 40px #dba5bd25;
   margin: 25px auto;
+  position: relative;
 }
 
 .letter.show {
@@ -155,17 +182,27 @@ h1 {
   margin-top: 30px;
 }
 
+/* BUTTONS */
+
 button {
   background: #e9b6ca;
-  border: none;
+  border: 1px solid #e5a5bf;
   border-radius: 30px;
-  padding: 14px 27px;
+  padding: 14px 25px;
   color: white;
   font-family: Georgia, serif;
   font-size: 14px;
-  margin-top: 25px;
+  margin: 18px 5px;
   cursor: pointer;
+  box-shadow: 0 4px 15px #e9b6ca45;
+  transition: transform .2s, background .2s;
 }
+
+button:active {
+  transform: scale(.96);
+}
+
+/* SECRET MESSAGE */
 
 .surprise {
   display: none;
@@ -176,24 +213,116 @@ button {
   border-radius: 8px;
 }
 
+.surprise.show {
+  display: block;
+  animation: reveal 1s ease;
+}
+
 .surprise h3 {
   color: #bc7896;
   font-weight: normal;
   margin-bottom: 12px;
 }
 
-footer {
-  margin-top: 55px;
-  color: #c49aaa;
-  font-size: 12px;
+/* CUPCAKE SECTION */
+
+.cupcake-section {
+  display: none;
+  margin: 45px auto 20px;
+  padding: 35px 18px;
+  background: linear-gradient(145deg, #fffafd, #fff0f6);
+  border: 1px solid #f2d8e4;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px #dba5bd20;
 }
+
+.cupcake-section.show {
+  display: block;
+  animation: reveal 1.2s ease;
+}
+
+.cupcake-section h2 {
+  color: #b76f91;
+  font-weight: normal;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.cupcake-section p {
+  color: #a98291;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.cupcake-art {
+  width: 220px;
+  max-width: 100%;
+  margin: 20px auto;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 12px 12px #d995b230);
+}
+
+.candle-flame {
+  transform-origin: 150px 75px;
+  animation: flameFlicker .7s infinite alternate;
+}
+
+@keyframes flameFlicker {
+  from {
+    transform: rotate(-5deg) scale(.92);
+  }
+  to {
+    transform: rotate(5deg) scale(1.08);
+  }
+}
+
+.cupcake.blown .candle-flame {
+  display: none;
+}
+
+.smoke {
+  opacity: 0;
+}
+
+.cupcake.blown .smoke {
+  opacity: 1;
+  animation: smokeRise 2s forwards;
+}
+
+@keyframes smokeRise {
+  from {
+    opacity: .8;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-35px);
+  }
+}
+
+/* FINAL WISH */
+
+.wish-message {
+  display: none;
+  color: #b76f91 !important;
+  line-height: 1.9;
+  margin: 20px 5px;
+}
+
+.wish-message.show {
+  display: block;
+  animation: reveal 1s ease;
+}
+
+/* FLOATING HEARTS */
 
 .heart {
   position: fixed;
   bottom: -30px;
   animation: float 5s linear forwards;
   pointer-events: none;
-  z-index: 10;
+  z-index: 25;
 }
 
 @keyframes float {
@@ -203,14 +332,29 @@ footer {
   }
 }
 
-@media(max-width: 400px) {
-  h1 { font-size: 28px; }
-  .letter { padding: 30px 20px; }
+/* FOOTER */
+
+footer {
+  margin-top: 45px;
+  color: #c49aaa;
+  font-size: 12px;
+}
+
+@media(max-width:400px) {
+  h1 {
+    font-size: 28px;
+  }
+
+  .letter {
+    padding: 30px 20px;
+  }
 }
 </style>
 </head>
 
 <body>
+
+<div id="sparkles"></div>
 
 <div class="container">
 
@@ -223,6 +367,8 @@ footer {
     <br>Someone has a letter waiting for you...
   </p>
 
+  <!-- ENVELOPE -->
+
   <div class="envelope" id="envelope" onclick="openLetter()">
     <div class="envelope-back"></div>
     <div class="flap"></div>
@@ -230,6 +376,8 @@ footer {
     <div class="seal">♡</div>
     <div class="envelope-label">Tap to open your letter 🎀</div>
   </div>
+
+  <!-- LETTER -->
 
   <div class="letter" id="letter">
 
@@ -306,6 +454,8 @@ footer {
       Always and forever. 🎀
     </p>
 
+    <!-- SECRET SURPRISE -->
+
     <div style="text-align:center">
       <button onclick="showSurprise()">
         One last little surprise ♡
@@ -313,13 +463,197 @@ footer {
     </div>
 
     <div class="surprise" id="surprise">
+
       <h3>Just a reminder, Merral ♡</h3>
+
       <p>
         You are loved, you are appreciated,
         and you deserve every beautiful thing
         this life has to offer.
       </p>
+
       <div class="bow">୨୧</div>
+
+    </div>
+
+    <!-- BIRTHDAY CUPCAKE -->
+
+    <div class="cupcake-section" id="cupcakeSection">
+
+      <div class="bow">୨୧</div>
+
+      <h2>A little birthday wish ♡</h2>
+
+      <p>Close your eyes, make a wish, birthday girl.</p>
+
+      <div class="cupcake" id="cupcake">
+
+        <svg class="cupcake-art"
+             viewBox="0 0 300 300"
+             xmlns="http://www.w3.org/2000/svg">
+
+          <defs>
+
+            <linearGradient id="frosting" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fffafd"/>
+              <stop offset="55%" stop-color="#f9dce9"/>
+              <stop offset="100%" stop-color="#e9b2ca"/>
+            </linearGradient>
+
+            <linearGradient id="wrapper" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#e9afc8"/>
+              <stop offset="50%" stop-color="#fff0f6"/>
+              <stop offset="100%" stop-color="#d995b2"/>
+            </linearGradient>
+
+            <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fff4a8"/>
+              <stop offset="100%" stop-color="#f3a64f"/>
+            </linearGradient>
+
+          </defs>
+
+          <!-- CANDLE -->
+
+          <rect x="145" y="83" width="10" height="65"
+                rx="4" fill="#fffafd"
+                stroke="#e9afc8" stroke-width="2"/>
+
+          <path d="M145 98 L155 91 M145 116 L155 109 M145 134 L155 127"
+                stroke="#e9afc8" stroke-width="3"/>
+
+          <!-- FLAME -->
+
+          <g class="candle-flame">
+
+            <path d="M150 80 C125 55 151 31 150 15
+                     C181 42 176 63 150 80Z"
+                  fill="url(#flame)"/>
+
+            <path d="M151 73 C141 58 153 49 153 42
+                     C166 57 163 65 151 73Z"
+                  fill="#fff8d9"/>
+
+          </g>
+
+          <!-- SMOKE -->
+
+          <g class="smoke"
+             fill="none"
+             stroke="#d6b8c6"
+             stroke-width="4"
+             stroke-linecap="round">
+
+            <path d="M145 78 Q130 58 146 45 Q158 33 146 22"/>
+            <path d="M160 77 Q176 58 162 46"/>
+
+          </g>
+
+          <!-- CUPCAKE WRAPPER -->
+
+          <path d="M87 177 L105 260 Q150 280 195 260 L213 177Z"
+                fill="url(#wrapper)"
+                stroke="#d995b2"
+                stroke-width="2"/>
+
+          <path d="M112 186 L125 264 M137 186 L143 269
+                   M163 186 L157 269 M188 186 L175 264"
+                stroke="#ffffff"
+                stroke-width="4"
+                opacity=".7"/>
+
+          <!-- FROSTING -->
+
+          <path d="M79 184
+                   C63 166 83 148 103 154
+                   C92 128 116 112 137 127
+                   C137 101 169 94 180 122
+                   C205 108 224 132 207 154
+                   C230 153 238 178 218 188
+                   Q150 205 79 184Z"
+                fill="url(#frosting)"
+                stroke="#e7b5ca"
+                stroke-width="2"/>
+
+          <!-- FROSTING HIGHLIGHTS -->
+
+          <path d="M103 159 Q120 143 137 156
+                   M166 137 Q188 129 197 149
+                   M120 179 Q150 190 181 176"
+                fill="none"
+                stroke="#ffffff"
+                stroke-width="5"
+                stroke-linecap="round"/>
+
+          <!-- PEARL SPRINKLES -->
+
+          <g fill="#ffffff" stroke="#e9afc8" stroke-width="1">
+
+            <circle cx="112" cy="151" r="3"/>
+            <circle cx="177" cy="147" r="3"/>
+            <circle cx="145" cy="164" r="3"/>
+            <circle cx="195" cy="171" r="3"/>
+            <circle cx="128" cy="174" r="3"/>
+
+          </g>
+
+          <!-- LITTLE HEARTS -->
+
+          <g fill="#d995b2">
+
+            <path d="M150 140 C140 130 130 145 150 157
+                     C170 145 160 130 150 140Z"/>
+
+            <path d="M91 174 C85 167 78 177 91 185
+                     C104 177 97 167 91 174Z"/>
+
+          </g>
+
+          <!-- SPARKLES -->
+
+          <g fill="#d995b2">
+
+            <path d="M224 92 L228 104 L240 108 L228 112 L224 124
+                     L220 112 L208 108 L220 104Z"/>
+
+            <path d="M75 110 L78 119 L87 122 L78 125 L75 134
+                     L72 125 L63 122 L72 119Z"/>
+
+          </g>
+
+        </svg>
+
+      </div>
+
+      <p id="blowText">
+        Your candle is waiting, birthday girl ♡
+      </p>
+
+      <button onclick="blowOut()">
+        ✧ Blow out your candle ✧
+      </button>
+
+      <p class="wish-message" id="wishMessage">
+
+        Your wish has been sent to the universe! ✨
+
+        <br><br>
+
+        May this year be your most beautiful one yet.
+
+        <br>
+
+        May your smile never fade and your dreams
+        always find their way to you.
+
+        <br><br>
+
+        Happy Birthday, my little Merral. 🎀
+
+        <br>୨୧
+
+      </p>
+
     </div>
 
   </div>
@@ -332,7 +666,35 @@ footer {
 </div>
 
 <script>
+
+/* CREATE SPARKLES */
+
+function addSparkles() {
+
+  const container = document.getElementById("sparkles");
+
+  for (let i = 0; i < 24; i++) {
+
+    const s = document.createElement("span");
+
+    s.className = "sparkle";
+    s.textContent = ["✧","✦","⋆"][i % 3];
+
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.top = Math.random() * 100 + "vh";
+    s.style.fontSize = (12 + Math.random() * 15) + "px";
+    s.style.animationDelay = Math.random() * 3 + "s";
+
+    container.appendChild(s);
+
+  }
+
+}
+
+/* OPEN ENVELOPE */
+
 function openLetter() {
+
   const envelope = document.getElementById("envelope");
   const letter = document.getElementById("letter");
 
@@ -341,36 +703,55 @@ function openLetter() {
   envelope.classList.add("open");
 
   setTimeout(() => {
+
     letter.classList.add("show");
 
     setTimeout(() => {
+
       letter.scrollIntoView({
         behavior: "smooth",
         block: "start"
       });
+
     }, 200);
 
     createHearts();
+
   }, 800);
+
 }
 
-function showSurprise() {
-  const surprise = document.getElementById("surprise");
-  surprise.style.display = "block";
-  createHearts();
+/* SHOW FINAL SURPRISE */
 
-  surprise.scrollIntoView({
+function showSurprise() {
+
+  document.getElementById("surprise").classList.add("show");
+
+  const section = document.getElementById("cupcakeSection");
+
+  section.classList.add("show");
+
+  section.scrollIntoView({
     behavior: "smooth",
     block: "center"
   });
+
+  createHearts();
+
 }
 
+/* FLOATING HEARTS */
+
 function createHearts() {
+
   for (let i = 0; i < 20; i++) {
+
     const heart = document.createElement("div");
 
     heart.className = "heart";
-    heart.textContent = ["♡", "♥", "୨୧"][Math.floor(Math.random()*3)];
+
+    heart.textContent =
+      ["♡","♥","୨୧","✧"][Math.floor(Math.random()*4)];
 
     heart.style.left = Math.random() * 100 + "vw";
     heart.style.fontSize = (15 + Math.random()*18) + "px";
@@ -379,8 +760,34 @@ function createHearts() {
     document.body.appendChild(heart);
 
     setTimeout(() => heart.remove(), 5500);
+
   }
+
 }
+
+/* BLOW OUT CANDLE */
+
+function blowOut() {
+
+  const cupcake = document.getElementById("cupcake");
+
+  if (cupcake.classList.contains("blown")) return;
+
+  cupcake.classList.add("blown");
+
+  document.getElementById("blowText").textContent =
+    "You did it! Make your wish, birthday girl ♡";
+
+  document.getElementById("wishMessage").classList.add("show");
+
+  createHearts();
+
+}
+
+/* START */
+
+addSparkles();
+
 </script>
 
 </body>
